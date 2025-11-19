@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AureLab | Future of Synthesis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                gold: '#f3bc3c', // New Gold
+                metallic: '#d4a017', // Darker gold for gradients
+                dark: '#102b5e', // New Navy Blue
+                charcoal: '#0a1c3d', // Darker Navy for contrast
+                light: '#ffffff', // White
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              mono: ['Fira Code', 'monospace'],
+            },
+            animation: {
+              'fade-in': 'fadeIn 0.5s ease-out',
+              'fade-in-down': 'fadeInDown 0.5s ease-out',
+            },
+            keyframes: {
+              fadeIn: {
+                '0%': { opacity: '0' },
+                '100%': { opacity: '1' },
+              },
+              fadeInDown: {
+                '0%': { opacity: '0', transform: 'translateY(-10px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              },
+            }
+          }
+        }
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Fira+Code:wght@400&family=Open+Dyslexic&display=swap" rel="stylesheet">
+    <style>
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #102b5e;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #f3bc3c;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #d4a017;
+      }
+      html {
+        scroll-behavior: smooth;
+        /* Default Base Size for Rem Calculations */
+        font-size: 16px; 
+        transition: font-size 0.3s ease;
+      }
+
+      /* --- ACCESSIBILITY DEEP FIXES --- */
+
+      /* 1. Dyslexia Friendly Mode (Targeting all elements) */
+      html.dyslexia-mode body, 
+      html.dyslexia-mode * {
+        font-family: 'Comic Sans MS', 'Chalkboard SE', 'Comic Neue', sans-serif !important;
+      }
+
+      /* 2. Text Scaling (Targeting HTML to scale REMs) */
+      html.access-text-lg { font-size: 18px !important; } /* 112.5% */
+      html.access-text-xl { font-size: 21px !important; } /* 131.25% */
+      
+      /* 3. Spacing Control (Forced Override) */
+      html.access-spacing-lg * {
+        letter-spacing: 0.05em !important;
+        line-height: 1.8 !important;
+        word-spacing: 0.1em !important;
+      }
+      html.access-spacing-xl * {
+        letter-spacing: 0.12em !important;
+        line-height: 2.2 !important;
+        word-spacing: 0.3em !important;
+      }
+
+      /* 4. Saturation & Contrast (Handled via Backdrop Overlay in React) */
+      /* See Navbar.tsx for #accessibility-overlay styles */
+
+      /* 5. Color Blindness Filters (Applied to HTML to affect everything) */
+      html.cb-protanopia { filter: url('#protanopia'); }
+      html.cb-deuteranopia { filter: url('#deuteranopia'); }
+      html.cb-tritanopia { filter: url('#tritanopia'); }
+      html.cb-grayscale { filter: grayscale(100%); }
+      html.cb-contrast { filter: contrast(150%); }
+
+      /* 6. Big Cursor */
+      html.access-cursor-big, 
+      html.access-cursor-big * {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 24 24' fill='%23f3bc3c' stroke='%23000' stroke-width='1.5' stroke-linejoin='round'%3E%3Cpath d='M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z'/%3E%3C/svg%3E"), auto !important;
+      }
+
+      /* 7. Stop Animations */
+      html.access-stop-animations *, 
+      html.access-stop-animations *::before, 
+      html.access-stop-animations *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+
+      /* 8. Reading Guide Active State */
+      body.reading-guide-active {
+        cursor: crosshair;
+      }
+
+      /* Modern Dot Pattern */
+      .bg-pattern {
+        background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px);
+        background-size: 24px 24px;
+      }
+      .dark .bg-pattern {
+        background-image: radial-gradient(rgba(255, 255, 255, 0.08) 1.5px, transparent 1.5px);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "@react-three/fiber": "https://aistudiocdn.com/@react-three/fiber@^9.4.0",
+    "three": "https://aistudiocdn.com/three@^0.181.1",
+    "@react-three/drei": "https://aistudiocdn.com/@react-three/drei@^10.7.7",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^6.22.0",
+    "react-router": "https://aistudiocdn.com/react-router@^6.22.0",
+    "@remix-run/router": "https://aistudiocdn.com/@remix-run/router@^1.15.0",
+    "path": "https://aistudiocdn.com/path@^0.12.7",
+    "@vitejs/plugin-react": "https://aistudiocdn.com/@vitejs/plugin-react@^5.1.1",
+    "vite": "https://aistudiocdn.com/vite@^7.2.2"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-brand-light dark:bg-brand-dark text-slate-900 dark:text-slate-100 transition-colors duration-300">
+    <div id="root"></div>
+
+    <!-- SVG Filters for Color Blindness Simulation -->
+    <svg style="height: 0; width: 0; position: absolute; pointer-events: none;">
+      <defs>
+        <filter id="protanopia">
+          <feColorMatrix type="matrix" values="0.567, 0.433, 0, 0, 0  0.558, 0.442, 0, 0, 0  0, 0.242, 0.758, 0, 0  0, 0, 0, 1, 0" />
+        </filter>
+        <filter id="deuteranopia">
+          <feColorMatrix type="matrix" values="0.625, 0.375, 0, 0, 0  0.7, 0.3, 0, 0, 0  0, 0.3, 0.7, 0, 0  0, 0, 0, 1, 0" />
+        </filter>
+        <filter id="tritanopia">
+          <feColorMatrix type="matrix" values="0.95, 0.05, 0, 0, 0  0, 0.433, 0.567, 0, 0  0, 0.475, 0.525, 0, 0  0, 0, 0, 1, 0" />
+        </filter>
+      </defs>
+    </svg>
+  <script type="module" src="./src/index.tsx"></script>
+</body>
+</html>
